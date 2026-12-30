@@ -54,6 +54,10 @@ main{padding:18px 26px 60px 10px;max-width:1560px;width:100%;margin:0 auto}
 .ysum .card.stat,.kst .card.stat{background:color-mix(in srgb,var(--h,#c9d0fb) 44%,var(--surface))!important;padding:16px 18px;box-shadow:none}
 .ysum .stat:nth-child(4n+1),.kst .stat:nth-child(5n+1){--h:#f6c8c0}.ysum .stat:nth-child(4n+2),.kst .stat:nth-child(5n+2){--h:#c9d0fb}.ysum .stat:nth-child(4n+3),.kst .stat:nth-child(5n+3){--h:#f7e3a8}.ysum .stat:nth-child(4n),.kst .stat:nth-child(5n+4){--h:#bfe6d2}.kst .stat:nth-child(5n){--h:#e7c6ee}
 .ysum .stat .v,.kst .stat .v{font-size:36px}
+.subnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.subnav .btn{padding:8px 18px;font-weight:600}.subnav .ext{margin-left:auto;text-decoration:none;display:none;font-weight:500}.app-on .subnav .ext{display:inline-block}
+.frame{display:none;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 1px 0 var(--line),0 14px 34px -24px rgba(30,35,70,.6);height:calc(100vh - 96px)}.frame iframe{width:100%;height:100%;border:0;display:block}
+.app-on>.frame{display:block}.app-on>*:not(.subnav):not(.frame){display:none!important}
+@media (max-width:760px){.frame{height:calc(100dvh - 176px);border-radius:16px;margin:0 -8px}.subnav .btn{padding:7px 12px}}
 .tint{background:color-mix(in srgb,var(--h,#c9d0fb) 34%,var(--surface))}
 .addbar{display:grid;gap:8px}@media (min-width:1000px){.addbar{grid-template-columns:1.2fr 1.6fr auto;align-items:center}.addbar.two{grid-template-columns:1fr 1.5fr}}
 @media (max-width:760px){.ban{padding:18px;min-height:132px;border-radius:20px}.ban h2{font-size:34px}.ban .art{right:-30px;height:100%;opacity:.45}.ban p{font-size:14.5px}}
@@ -227,6 +231,8 @@ main{padding:calc(12px + env(safe-area-inset-top)) 16px 104px;margin:0}.vh h2{fo
 
 <!-- ============ PENÍZE ============ -->
 <section class="view" id="v-penize">
+<div class="subnav"><button class="btn pri" data-act="sub" data-v="penize" data-s="main">Půjčky a spoření</button><button class="btn" data-act="sub" data-v="penize" data-s="app">Prasátko</button><a class="btn sm ext" href="../prasatko/" target="_blank" rel="noopener">Otevřít zvlášť ↗</a></div>
+<div class="frame"><iframe title="Prasátko" data-src="../prasatko/" data-k="pr"></iframe></div>
 <div class="ban ban-penize"><svg class="art" viewBox="0 0 300 160" aria-hidden="true"><g fill="#fff"><rect x="60" y="100" width="26" height="50" rx="6" opacity=".35"/><rect x="96" y="78" width="26" height="72" rx="6" opacity=".5"/><rect x="132" y="56" width="26" height="94" rx="6" opacity=".7"/><rect x="168" y="30" width="26" height="120" rx="6" opacity=".9"/></g><g fill="#ffd66b" stroke="#fff" stroke-width="2"><ellipse cx="246" cy="134" rx="30" ry="10"/><ellipse cx="246" cy="120" rx="30" ry="10"/><ellipse cx="246" cy="106" rx="30" ry="10"/></g><path d="M246 92c0-18 10-26 22-28-2 14-8 24-22 28zM246 92c0-14-8-20-18-22 1 12 6 19 18 22z" fill="#fff"/></svg><div class="tx"><div class="eb">Peníze</div><h2>Půjčky a spoření</h2><p>Co roste a co ubývá. Stačí zápis jednou za čas.</p></div></div>
 <div class="ysum" id="finSum"></div>
 <div class="grid" id="fins"></div>
@@ -271,6 +277,8 @@ main{padding:calc(12px + env(safe-area-inset-top)) 16px 104px;margin:0}.vh h2{fo
 
 <!-- ============ KNIHOVNA ============ -->
 <section class="view" id="v-knihovna">
+<div class="subnav"><button class="btn pri" data-act="sub" data-v="knihovna" data-s="main">Polička</button><button class="btn" data-act="sub" data-v="knihovna" data-s="app">ChapterLog</button><a class="btn sm ext" href="../chapterlog/" target="_blank" rel="noopener">Otevřít zvlášť ↗</a></div>
+<div class="frame"><iframe title="ChapterLog" data-src="../chapterlog/" data-k="cl"></iframe></div>
 <style>
 .shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;padding:0 12px;background:repeating-linear-gradient(to bottom,transparent 0 150px,#a9743f 150px 160px,#7d5228 160px 164px,transparent 164px 176px);min-height:176px;border-radius:8px}
 .sp{height:150px;display:flex;align-items:flex-end;margin-bottom:26px}
@@ -287,6 +295,8 @@ main{padding:calc(12px + env(safe-area-inset-top)) 16px 104px;margin:0}.vh h2{fo
 
 <!-- ============ VIZE ============ -->
 <section class="view" id="v-vize">
+<div class="subnav"><button class="btn pri" data-act="sub" data-v="vize" data-s="main">Zeď zážitků</button><button class="btn" data-act="sub" data-v="vize" data-s="app">Kalendář života</button><a class="btn sm ext" href="../kalendar-zivota/" target="_blank" rel="noopener">Otevřít zvlášť ↗</a></div>
+<div class="frame"><iframe title="Kalendář života" data-src="../kalendar-zivota/" data-k="kz"></iframe></div>
 <style>
 .vb{columns:3 240px;column-gap:16px}.vc{--h:#e7c6ee;break-inside:avoid;margin:0 0 16px;background:color-mix(in srgb,var(--h) 45%,var(--surface));border-radius:var(--r);overflow:hidden;position:relative}
 .vc img{display:block;width:100%;height:auto}.vc .b{padding:14px 16px}.vc h3{font-size:26px}.vc p{margin:4px 0 0;color:var(--muted)}
@@ -619,9 +629,19 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='
 $('#visF').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);U.visBlob=c.toDataURL('image/jpeg',.72);$('#visFN').textContent='Fotka připravena ✓';URL.revokeObjectURL(img.src)};img.onerror=()=>{$('#visFN').textContent='Tenhle obrázek neumím otevřít, zkus JPG nebo PNG.'};img.src=URL.createObjectURL(f)});
 
 $('#wF').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('#wFN').textContent='Připravuji fotku…';shrink(f,1100,(b,c)=>{if(!b){$('#wFN').textContent='Tenhle obrázek neumím otevřít, zkus JPG nebo PNG.';return}U.wBlob=b;U.wData=null;shrink(f,640,(b2,c2)=>{U.wData=c2?c2.toDataURL('image/jpeg',.72):null});$('#wFN').textContent='Fotka připravena ✓'})});
+/* ---------- vložené appky (ChapterLog, Kalendář života, Prasátko) ---------- */
+U.sub={};try{U.sub=JSON.parse(localStorage.getItem('pl27sub')||'{}')||{}}catch(e){}
+function themeFrame(f){try{const d=f.contentDocument;if(!d||!d.head||d.getElementById('pl27theme'))return;const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim();
+  const l=d.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';d.head.appendChild(l);
+  const st=d.createElement('style');st.id='pl27theme';st.textContent="html[data-theme][data-theme],html:root{--bg:"+g('--bg')+";--bg2:color-mix(in srgb,"+g('--accent')+" 10%,"+g('--bg')+");--panel:"+g('--surface')+";--ink:"+g('--ink')+";--muted:"+g('--muted')+";--line:"+g('--line')+";--accent:"+g('--accent')+";--accent2:#e58fb0;--accent-ink:#fff;--glow:rgba(184,36,90,.16);--cell:"+g('--surface')+";--cell-we:"+g('--bg')+";--serif:'Cormorant Garamond',Georgia,serif;--sans:'Barlow',system-ui,sans-serif;--round:'Barlow',system-ui,sans-serif}"
+    +"body{font-size:16px}.brand,.tagline,.h-sub{display:none!important}"+(f.dataset.k==='pr'?"":".hero{background:transparent!important;border-bottom:0!important}");d.head.appendChild(st)}catch(e){}}
+$$('.frame iframe').forEach(f=>f.addEventListener('load',()=>themeFrame(f)));
+function applySub(v){const sec=$('#v-'+v);if(!sec||!sec.querySelector('.subnav'))return;const on=U.sub[v]==='app';sec.classList.toggle('app-on',on);sec.querySelectorAll('.subnav [data-act=sub]').forEach(x=>x.classList.toggle('pri',(x.dataset.s==='app')===on));
+  if(on&&sec.classList.contains('on')){const f=sec.querySelector('iframe');if(!f.getAttribute('src'))f.src=f.dataset.src}}
+A.sub=b=>{const v=b.dataset.v,was=U.sub[v];U.sub[v]=b.dataset.s;try{localStorage.setItem('pl27sub',JSON.stringify(U.sub))}catch(e){}applySub(v);if(v==='knihovna'&&was==='app'&&b.dataset.s==='main')loadBooks(true);scrollTo(0,0)};
 /* ---------- směrování ---------- */
 const VIEWS=['dnes','telo','penize','cile','knihovna','vize','rok'];
-function route(){const h=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dnes';VIEWS.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===h));$$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+function route(){const h=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dnes';VIEWS.forEach(v=>document.getElementById('v-'+v).classList.toggle('on',v===h));$$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});applySub(h);}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 /* ---------- start ---------- */
