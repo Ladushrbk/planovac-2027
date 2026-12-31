@@ -251,7 +251,7 @@ main{padding:calc(12px + env(safe-area-inset-top)) 16px 104px;margin:0}.vh h2{fo
 .hun button.t{border-color:var(--gold);color:var(--ink)}.hun button.d{background:var(--good);border-color:var(--good);color:#fff}.hun button.sel{outline:3px solid var(--accent);outline-offset:1px}
 .hlist{list-style:none;margin:14px 0 0;padding:0;columns:2 260px}.hlist li{display:flex;gap:8px;align-items:baseline;break-inside:avoid;padding:3px 0}.hlist b{font:600 13px var(--cond);color:var(--muted);min-width:22px}
 </style>
-<div class="grid" style="margin-top:16px"><div class="card c8 tint" style="--h:#f7e3a8"><div class="ch"><div><h3>100 malých úkolů</h3><span class="muted num" id="hunSub"></span></div><div class="ring" id="hunRing" style="--p:0"><b class="num" id="hunN">0</b></div></div>
+<div class="grid" style="margin-top:16px"><div class="card c8 tint" style="--h:#f7e3a8"><div class="ch"><div><h3>100 malých úkolů <span id="hunY" class="num"></span></h3><span class="muted num" id="hunSub"></span></div><div class="row" style="margin-left:auto;flex-wrap:nowrap"><button class="btn sm" data-act="hy" data-d="-1" aria-label="Předchozí rok">‹</button><button class="btn sm" data-act="hy" data-d="1" aria-label="Další rok">›</button></div><div class="ring" id="hunRing" style="--p:0"><b class="num" id="hunN">0</b></div></div>
   <div class="bar" style="margin-bottom:14px"><i id="hunBar" style="width:0;background:var(--good)"></i></div>
   <div class="hun" id="hun"></div>
   <div id="hunEd" style="margin-top:14px;max-width:640px"><p class="muted" style="margin:0">Klepni na číslo, napiš si k němu malý úkol a po splnění ho odškrtni.</p></div>
@@ -380,10 +380,11 @@ const now=new Date(),TODAY=iso(now),YEAR=Math.max(2027,now.getFullYear());
 const S={days:{},habits:[],goals:[],vision:[],deps:[],sav:{},body:{},books:null};
 const U={cur:TODAY,habEdit:false,night:null,ym:'mood',ysel:null,byr:now.getFullYear()>=2027&&now.getMonth()>0?now.getFullYear():(now.getFullYear()>=2027?now.getFullYear():2026),bsel:null,gdel:null,gedit:null,visBlob:null};
 const SB_URL='https://dxhynyicmychcwlmjcbp.supabase.co',SB_KEY='sb_publishable_cEnS4txaQlqbGLoma5Sm-A_Abi_6scT';
+Object.defineProperty(S,'hundred',{get(){return (S.hundredY||{})[U.hy||YEAR]||{}},set(v){S.hundredY={...(S.hundredY||{}),[U.hy||YEAR]:v}}});
 let sb=null,user=null,loaded=false,dirty=false,saveT=null,savedAt=null,syncErr=false,LK='pl27:guest';
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}})}catch(e){sb=null}
-const snap=()=>({v:1,days:S.days,habits:S.habits,goals:S.goals,vision:S.vision,deps:S.deps,sav:S.sav,body:S.body,hundred:S.hundred||{},wall:S.wall||[],meas:S.meas||{},fin:S.fin||[],count:S.count||[],letter:S.letter||null});
-function apply(d){d=d||{};S.days=d.days||{};S.habits=d.habits||[];S.goals=d.goals||[];S.vision=d.vision||[];S.deps=d.deps||[];S.sav=d.sav||{};S.body=d.body||{};S.hundred=d.hundred||{};S.wall=d.wall||[];S.meas=d.meas||{};S.fin=d.fin||[];S.count=d.count||[];S.letter=d.letter||null}
+const snap=()=>({v:1,days:S.days,habits:S.habits,goals:S.goals,vision:S.vision,deps:S.deps,sav:S.sav,body:S.body,hundredY:S.hundredY||{},hundred:(S.hundredY||{})[YEAR]||{},wall:S.wall||[],meas:S.meas||{},fin:S.fin||[],count:S.count||[],letter:S.letter||null});
+function apply(d){d=d||{};S.days=d.days||{};S.habits=d.habits||[];S.goals=d.goals||[];S.vision=d.vision||[];S.deps=d.deps||[];S.sav=d.sav||{};S.body=d.body||{};S.hundredY=d.hundredY||(d.hundred&&Object.keys(d.hundred).length?{[YEAR]:d.hundred}:{});S.wall=d.wall||[];S.meas=d.meas||{};S.fin=d.fin||[];S.count=d.count||[];S.letter=d.letter||null}
 function lsGet(){try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}}
 function lsSet(){try{localStorage.setItem(LK,JSON.stringify({data:snap(),dirty,savedAt}))}catch(e){}}
 function persist(){dirty=true;lsSet();rAcct();clearTimeout(saveT);saveT=setTimeout(push,900)}
@@ -497,7 +498,7 @@ function rLetter(){const L=S.letter,open=(L&&L.open)||YEAR+'-12-31',oy=open.slic
 function badges(){const hs=S.habits||[],ds=Object.keys(S.days);let best=0,anyH=0,joys=0,moods=0,tracked=0,steps10=0,weigh=0;
   hs.forEach(h=>{const set=new Set(ds.filter(d=>S.days[d].habits&&S.days[d].habits[h.id]));anyH+=set.size;set.forEach(d=>{if(set.has(addD(d,-1)))return;let n=0,x=d;while(set.has(x)){n++;x=addD(x,1)}best=Math.max(best,n)})});
   ds.forEach(d=>{const x=S.days[d];joys+=(x.joy?1:0)+(x.joy2?1:0)+(x.joy3?1:0);if(x.mood)moods++;if(x.mood||x.joy||x.steps||x.kcal||x.weight||Object.values(x.habits||{}).some(Boolean))tracked++;if(+x.steps>=10000)steps10++;if(+x.weight>0)weigh++});
-  const hun=Object.values(S.hundred||{}).filter(x=>x&&x.d).length,wall=(S.wall||[]).length,meas=Object.keys(S.meas||{}).length,bk=S.books&&S.books.list?S.books.list.filter(x=>x.s==='Přečteno'&&String(x.f).slice(0,4)==YEAR).length:0;
+  const hun=Object.values((S.hundredY||{})[YEAR]||{}).filter(x=>x&&x.d).length,wall=(S.wall||[]).length,meas=Object.keys(S.meas||{}).length,bk=S.books&&S.books.list?S.books.list.filter(x=>x.s==='Přečteno'&&String(x.f).slice(0,4)==YEAR).length:0;
   const gStep=(S.goals||[]).some(g=>(g.steps||[]).some(x=>x.d)),gAll=(S.goals||[]).some(g=>(g.steps||[]).length&&g.steps.every(x=>x.d));
   let savOk=false,loanOk=false;(S.fin||[]).forEach(a=>{const c=finCur(a);if(!c)return;if(a.kind==='loan'){if(c.n>1&&c.last<=0)loanOk=true}else if(+a.target&&c.last>=a.target)savOk=true});
   const B=(e,t,d,ok,pr)=>({e,t,d,ok:!!ok,pr});
@@ -515,7 +516,7 @@ function rBdg(){const bs=badges(),got=bs.filter(b=>b.ok);$('#bdgN').textContent=
   $('#bdg').innerHTML=bs.map(b=>'<div class="bd'+(b.ok?'':' off')+'"><div class="m" aria-hidden="true">'+b.e+'</div><b>'+esc(b.t)+'</b><span>'+esc(b.d)+(b.ok?' ✓':b.pr?' · '+b.pr:'')+'</span></div>').join('');
   if(!loaded)return;const names=got.map(b=>b.t);if(bdgSeen===null){try{const j=JSON.parse(localStorage.getItem('pl27bdg:'+LK)||'null');bdgSeen=Array.isArray(j)?j:names}catch(e){bdgSeen=names}}
   const nw=names.filter(n=>!bdgSeen.includes(n));if(nw.length){bdgSeen=names;say('Nový odznak: '+nw.join(', ')+' 🏅',6000)}try{localStorage.setItem('pl27bdg:'+LK,JSON.stringify(bdgSeen))}catch(e){}}
-function rHun(){const H=S.hundred||{},dn=Object.values(H).filter(x=>x&&x.d).length,wr=Object.values(H).filter(x=>x&&x.t).length;$('#hunN').textContent=dn;$('#hunRing').style.setProperty('--p',dn);$('#hunBar').style.width=dn+'%';$('#hunSub').textContent='splněno '+dn+' ze 100 · napsáno '+wr;
+function rHun(){$('#hunY').textContent=U.hy||YEAR;const H=S.hundred||{},dn=Object.values(H).filter(x=>x&&x.d).length,wr=Object.values(H).filter(x=>x&&x.t).length;$('#hunN').textContent=dn;$('#hunRing').style.setProperty('--p',dn);$('#hunBar').style.width=dn+'%';$('#hunSub').textContent='splněno '+dn+' ze 100 · napsáno '+wr;
   $('#hun').innerHTML=Array.from({length:100},(_,i)=>{const x=H[i+1]||{};return '<button data-act="hunSel" data-i="'+(i+1)+'" class="'+(x.d?'d ':x.t?'t ':'')+(U.hsel===i+1?'sel':'')+'" aria-label="Úkol '+(i+1)+(x.t?': '+esc(x.t):'')+(x.d?' (splněno)':'')+'">'+(x.d?'✓':i+1)+'</button>'}).join('');
   if(U.hsel){const x=H[U.hsel]||{};setH($('#hunEd'),'<div class="lab" style="margin-bottom:6px">Úkol č. '+U.hsel+(x.d&&x.on?' · splněno '+esc(fmtD(x.on,{day:'numeric',month:'long'})):'')+'</div><div class="row" style="flex-wrap:nowrap"><input class="inp" id="hunI" maxlength="90" value="'+esc(x.t||'')+'" placeholder="Co malého chceš letos udělat?"><button class="btn sm" data-act="hunSave">Uložit</button><button class="btn sm'+(x.d?'':' pri')+'" data-act="hunDone">'+(x.d?'Vrátit':'Splněno')+'</button></div>')}
   $('#hunList').innerHTML=Object.keys(H).map(Number).sort((a,b)=>a-b).filter(k=>H[k]&&H[k].t).map(k=>'<li><b class="num">'+k+'.</b><span class="'+(H[k].d?'done-t':'')+'">'+esc(H[k].t)+'</span></li>').join('')}
@@ -589,6 +590,7 @@ const A={
  cWall:b=>{if(!can())return;const c=(S.count||[]).find(x=>x.id===b.dataset.id);if(!c)return;S.wall=[...(S.wall||[]),{id:nid(),title:c.title,date:c.date,note:'',emoji:c.emoji,img:''}];S.count=S.count.filter(x=>x.id!==c.id);render();persist();say('Visí na zdi zážitků ✨')},
  letSeal:()=>{const t=$('#letT').value.trim();if(t.length<10)return say('Napiš si aspoň pár vět.');if(!can())return;$('#letT').blur();S.letter={text:t,on:TODAY,open:YEAR+'-12-31'};U.ldel=false;render();persist();say('Zapečetěno. Otevře se 31. prosince 💌',5000)},
  letDel:()=>{if(!U.ldel){U.ldel=true;rLetter();return}U.ldel=false;if(!can())return;S.letter=null;render();persist()},
+ hy:b=>{const y=(U.hy||YEAR)+ +b.dataset.d;if(y<2026||y>YEAR+1)return;U.hy=y;U.hsel=null;$('#hunEd').innerHTML='<p class="muted" style="margin:0">Klepni na číslo, napiš si k němu malý úkol a po splnění ho odškrtni.</p>';render()},
  goalAdd:()=>{const t=$('#goalI').value.trim();if(!t)return say('Napiš, o jaký cíl jde.');saveDoc('goals',S.goals,nid(),{title:t,note:'',hue:S.goals.length%6,order:Date.now(),steps:[]},true);$('#goalI').value=''},
  gEdit:b=>{U.gedit=b.dataset.id;U.gdel=null;render()},
  gSave:b=>{const t=$('#gT').value.trim()||'Cíl',n=$('#gN').value.trim();U.gedit=null;saveDoc('goals',S.goals,b.dataset.id,{title:t,note:n})},
