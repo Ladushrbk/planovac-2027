@@ -385,7 +385,7 @@ const now=new Date(),TODAY=iso(now),YEAR=Math.max(2027,now.getFullYear());
 const S={days:{},habits:[],goals:[],vision:[],deps:[],sav:{},body:{},books:null};
 const U={cur:TODAY,habEdit:false,night:null,ym:'mood',ysel:null,byr:now.getFullYear()>=2027&&now.getMonth()>0?now.getFullYear():(now.getFullYear()>=2027?now.getFullYear():2026),bsel:null,gdel:null,gedit:null,visBlob:null};
 const SB_URL='https://dxhynyicmychcwlmjcbp.supabase.co',SB_KEY='sb_publishable_cEnS4txaQlqbGLoma5Sm-A_Abi_6scT';
-const VY=()=>U.year||YEAR,YMIN=2026,YMAX=()=>YEAR+1;
+const VY=()=>U.year||YEAR,YMIN=2018,YMAX=()=>YEAR+1;
 const ofY=x=>(x.year||2027)===VY();
 Object.defineProperty(S,'hundred',{get(){return (S.hundredY||{})[VY()]||{}},set(v){S.hundredY={...(S.hundredY||{}),[VY()]:v}}});
 Object.defineProperty(S,'letter',{get(){return (S.letters||{})[VY()]||null},set(v){S.letters={...(S.letters||{}),[VY()]:v}}});
