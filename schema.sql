@@ -25,7 +25,7 @@ returns jsonb language sql stable security invoker set search_path = '' as $$
     'books', coalesce((
       select jsonb_agg(jsonb_build_object('t', b->>'title','a', b->>'author','s', b->>'status','src', b->>'source','p', b->>'page','ps', b->>'pages','f', b->>'finish','r', b->>'rating'))
       from jsonb_array_elements(l.data->'books') b
-      where b->>'status' = 'Čtu' or (b->>'status' = 'Přečteno' and b->>'finish' >= '2026-01-01')), '[]'::jsonb))
+      where b->>'status' = 'Čtu' or (b->>'status' = 'Přečteno' and coalesce(b->>'finish','') <> '')), '[]'::jsonb))
   from public.libraries l where l.user_id = (select auth.uid());
 $$;
 revoke all on function public.planner_books() from public, anon;
